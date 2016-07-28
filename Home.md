@@ -13,3 +13,10 @@ Built on top of **versalignLib** is a reference implementation that shows you
 
 # Runtimes
 
+### Stable runtime
+
+### Thread series
+
+The following measurements were calculated on a 2x Intel(R) Xeon(R) CPU E5-2640 0 @ 2.50GHz machine with 128GB RAM memory. The AVX2 Kernel currently does not support multi-threading and thus was excluded from the measurement.
+
+![versalignLib thread timing series](https://ibin.co/2pceOAXFZpYw.png)
