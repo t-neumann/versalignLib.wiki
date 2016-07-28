@@ -1,5 +1,3 @@
-# Usage
-
 ## Dynamic loading
 
 Building **versalignLib** creates shared objects for each Kernel implementation in the `bin/Versalign-0.1.0/lib` subfolder. These can be [dynamically loaded](https://en.wikipedia.org/wiki/Dynamic_loading) and directly used in your program.
@@ -7,7 +5,7 @@ An example how to do this can be found in the example implementation (LINK).
 
 ## Library interface
 
-All Kernels implement the `AlignmentKernel` interface in `include/AlignmentKernel.h` and exports two functions:
+All Kernels implement the `AlignmentKernel` interface in `include/AlignmentKernel.h` providing two functions:
 
 #### Score alignments
 
@@ -49,7 +47,7 @@ void compute_alignments(int const & opt, int const & aln_number, char const * co
 ### Setting parameters
 
 It is required to set the alignment parameters (scoring schema, number of threads...) before instantiating any of the Kernel shared objects.
-This can be done using an object implementing the `AlignmentParameters` interface defined in `include/AlignmentKernel.h`.
+This can be done using an object implementing the `AlignmentParameters` interface defined in `include/AlignmentParameters.h`. (LINK TO EXAMPLE)
 
 #### Available parameters
 
@@ -64,3 +62,7 @@ The following table lists the minimal set of parameters that needs to be availab
 | `read_length` | int      |  Maximum length of first sequence |
 | `ref_length` | int      |  Maximum length of second sequence |
 | `num_threads` | int      |  Number of threads to use |
+
+### Logging
+
+Logging of Kernels is also supported by implementing the `AlignmentLogger` interface defined in `include/AlignmentLogger.h`. An example implementation can be found in the example.
