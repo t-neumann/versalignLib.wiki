@@ -1,0 +1,66 @@
+# Usage
+
+## Dynamic loading
+
+Building **versalignLib** creates shared objects for each Kernel implementation in the `bin/Versalign-0.1.0/lib` subfolder. These can be [dynamically loaded](https://en.wikipedia.org/wiki/Dynamic_loading) and directly used in your program.
+An example how to do this can be found in the example implementation (LINK).
+
+## Library interface
+
+All Kernels implement the `AlignmentKernel` interface in `include/AlignmentKernel.h` and exports two functions:
+
+#### Score alignments
+
+This function will return an alignment score for each sequence pair.
+```cpp
+void score_alignments(int const & opt, int const & aln_number, char const * const * const reads,
+			char const * const * const refs, short * const scores);
+```
+
+#### Arguments
+
+| Argument        | Type           | Description  |
+| ------------- |-------------| -----|
+| `opt`      | int | Type of alignment (0 Smith-Waterman, 1 Needleman-Wunsch) |
+| `aln_number`      | int | Number of `reads` vs `refs` pairs |
+| `reads`      | char * []      |  Array of sequences to align to `refs`|
+| `refs`      | char * []      |  Array of sequences to align to `reads`|
+| `scores` | short []      |  One score for each pair in `reads` vs `refs` |
+
+#### Calculate alignments
+
+This function will return an alignment struct object for each sequence pair.
+
+```cpp
+void compute_alignments(int const & opt, int const & aln_number, char const * const * const reads,
+			char const * const * const refs, Alignment * const alignments);
+```
+
+#### Arguments
+
+| Argument        | Type           | Description  |
+| ------------- |-------------| -----|
+| `opt`      | int | Type of alignment (0 Smith-Waterman, 1 Needleman-Wunsch) |
+| `aln_number`      | int | Number of `reads` vs `refs` pairs |
+| `reads`      | char * []      |  Array of sequences to align to `refs`|
+| `refs`      | char * []      |  Array of sequences to align to `reads`|
+| `alignments` | Alignment []      |  One `Alignment` object for each pair in `reads` vs `refs` |
+
+### Setting parameters
+
+It is required to set the alignment parameters (scoring schema, number of threads...) before instantiating any of the Kernel shared objects.
+This can be done using an object implementing the `AlignmentParameters` interface defined in `include/AlignmentKernel.h`.
+
+#### Available parameters
+
+The following table lists the minimal set of parameters that needs to be available.
+
+| Parameter        | Type           | Description  |
+| ------------- |-------------| -----|
+| `score_match`      | int | Score for base match |
+| `score_mismatch`      | int | Score for base mismatch |
+| `score_gap_read`      | int      |  Score for introducing a gap in the first sequence |
+| `score_gap_ref`      | int      |  Score for introducing a gap in the second sequence|
+| `read_length` | int      |  Maximum length of first sequence |
+| `ref_length` | int      |  Maximum length of second sequence |
+| `num_threads` | int      |  Number of threads to use |
