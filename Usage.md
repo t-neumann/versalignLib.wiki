@@ -1,9 +1,37 @@
-## Dynamic loading
+# Dynamic loading
 
 Building **versalignLib** creates shared objects for each Kernel implementation in the `bin/Versalign-0.1.0/lib` subfolder. These can be [dynamically loaded](https://en.wikipedia.org/wiki/Dynamic_loading) and directly used in your program.
 An example how to do this can be found in the example implementation (LINK).
 
-## Library interface
+# Library interface
+
+Each shared object exports the following functions.
+
+```cpp
+void set_parameters(AlignmentParameters * parameters)
+```
+Sets parameters for alignment.
+
+```cpp
+void set_logger(AlignmentLogger * logger)
+```
+Sets logger for alignment.
+
+```cpp
+AlignmentKernel * spawn_alignment_kernel();
+```
+Creates alignment.
+
+```cpp
+ void delete_alignment_kernel(AlignmentKernel * instance)
+```
+Deletes alignment.
+
+### Execution order
+
+**Caveat:** Before instantiating an `AlignmentKernel`, all parameters and loggers have to be set using `set_parameters` and `set_logger` functions!
+
+# Library classes
 
 All Kernels implement the `AlignmentKernel` interface in `include/AlignmentKernel.h` providing two functions:
 
@@ -44,7 +72,7 @@ void compute_alignments(int const & opt, int const & aln_number, char const * co
 | `refs`      | char * []      |  Array of sequences to align to `reads`|
 | `alignments` | Alignment []      |  One `Alignment` object for each pair in `reads` vs `refs` |
 
-### Setting parameters
+## Setting parameters
 
 It is required to set the alignment parameters (scoring schema, number of threads...) before instantiating any of the Kernel shared objects.
 This can be done using an object implementing the `AlignmentParameters` interface defined in `include/AlignmentParameters.h`. (LINK TO EXAMPLE)
@@ -63,6 +91,6 @@ The following table lists the minimal set of parameters that needs to be availab
 | `ref_length` | int      |  Maximum length of second sequence |
 | `num_threads` | int      |  Number of threads to use |
 
-### Logging
+## Logging
 
 Logging of Kernels is also supported by implementing the `AlignmentLogger` interface defined in `include/AlignmentLogger.h`. An example implementation can be found in the example.
