@@ -1,7 +1,9 @@
 # versalignLib
 
 **versalignLib** creates shared objects for Alignment Kernel implementations using various parallelization technologies.
-Built on top is a reference example implementation that shows you
+
+### Reference implemenation
+Built on top of **versalignLib** is a reference implementation that shows you
 
 * how you can check for support of the technologies utilized by a given Kernel during runtime (e.g. AVX2 instruction support by your CPU). 
 * how to setup parameters, setup loggers and instantiate Kernels
