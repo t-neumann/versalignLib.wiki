@@ -2,7 +2,7 @@
 
 **versalignLib** creates shared objects for Alignment Kernel implementations using various parallelization technologies. For details regarding usage and implementation please refer to the [usage section](https://github.com/t-neumann/versalignLib/wiki/Usage).
 
-### Reference implemenation
+### Reference implementation
 Built on top of **versalignLib** is a reference implementation that shows you
 
 * how you can check for support of the technologies utilized by a given Kernel during runtime (e.g. AVX2 instruction support by your CPU). 
