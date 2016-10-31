@@ -18,7 +18,7 @@ void set_logger(AlignmentLogger * logger)
 Sets logger for alignment.
 
 ```cpp
-AlignmentKernel * spawn_alignment_kernel();
+AlignmentKernel * spawn_alignment_kernel()
 ```
 Creates alignment.
 
@@ -40,7 +40,7 @@ All Kernels implement the `AlignmentKernel` interface in `include/AlignmentKerne
 This function will return an alignment score for each sequence pair.
 ```cpp
 void score_alignments(int const & opt, int const & aln_number, char const * const * const reads,
-			char const * const * const refs, short * const scores);
+			char const * const * const refs, short * const scores)
 ```
 
 #### Arguments
