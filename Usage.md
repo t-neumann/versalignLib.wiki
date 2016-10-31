@@ -59,7 +59,7 @@ This function will return an alignment struct object for each sequence pair.
 
 ```cpp
 void compute_alignments(int const & opt, int const & aln_number, char const * const * const reads,
-			char const * const * const refs, Alignment * const alignments);
+			char const * const * const refs, Alignment * const alignments)
 ```
 
 #### Arguments
